@@ -1,0 +1,48 @@
+{
+  "image": {
+    "source": "Deckard618/imdet",
+    "revision": "17e493fd263f9195999d01dde1eee78ea8956638",
+    "file": "pe_tiny/model.onnx",
+    "size": 12509961,
+    "sha256": "87cf796d2ca7cd20039e17c4be40ff4559f58d16d29410e38e3fb8234e60c10e",
+    "license": "Apache-2.0",
+    "name": "imdet · PE Tiny",
+    "base": "Meta PE-Core-T16-384",
+    "input": "image float32 NCHW [1,3,256,256]",
+    "preprocessing": "EXIF orientation, RGB, white matte, shorter side 256 bilinear, center crop, /255",
+    "output": "two logits [fake, real], stable softmax at index 0",
+    "scope": "synthetic still images",
+    "limitations": "Sensitive to editing and compression. New generators can escape detection. Not calibrated for decisions."
+  },
+  "video": {
+    "source": "nakas/gpttrace-video-v8",
+    "revision": "871aa986c6df888d35b6e7747d3d6b5eeac65226",
+    "file": "onnx/frames_fp16w.onnx",
+    "size": 633574709,
+    "sha256": "ef347d40d026370900653ab707e1dd66087af5686593eecb0b19a6b1c5d90819",
+    "license": "CC-BY-SA-4.0",
+    "name": "GPTTrace AI-video detector v8",
+    "base": "GPTTrace image v7 / PE-Core-L-14",
+    "input": "pixel_values float32 NCHW [1,3,448,448] per call",
+    "preprocessing": "detector.frames: native 8 starting max(0,D-8/F-.1)/2, 8 at 4fps from max(0,D-2)/2, last frame padding, even short side scale to 448, center crop, RGB /127.5 -1",
+    "output": "logit[1], higher toward synthetic. Median of 16 logits. No sigmoid or classification.",
+    "scope": "sampled video frames only",
+    "limitations": "No temporal head, weak on face swaps, unseen generators and material outside the center. Upstream served threshold 2.0797 not used for decisions.",
+    "probe": -3.5531437397
+  },
+  "mars": {
+    "source": "vector-institute/mars",
+    "revision": "9baf809130e64f1f9792c43bf3033e53b2b9678c",
+    "file": "model.onnx",
+    "size": 1585719746,
+    "sha256": "62faab7101bc94275f17a92e9522cc8d6d2462885681bfcd218e76adfdf25930",
+    "license": "Apache-2.0",
+    "name": "MARS FP32",
+    "base": "timm/vit_pe_core_large_patch14_336.fb",
+    "input": "frames float32 [1,64,3,336,336], n_valid int64 [1]",
+    "preprocessing": "ordered every second frame, 64 per clip, pad with final frame, bicubic RGB float resize to 336 square, clamp to 0..1, x2 -1",
+    "output": "fake_prob[1] directly, logits [authentic, manipulated]. Mean over evaluated clips only. Gate [residual,semantic].",
+    "scope": "temporal video forgery including manipulation and synthetic material",
+    "limitations": "Training concentrated on FaceForensics++ and GTA-V. Scores are not calibrated for new domains. Unseen windows have no score."
+  }
+}

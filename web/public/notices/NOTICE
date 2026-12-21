@@ -1,0 +1,25 @@
+AI-generated image detectors (ONNX)
+
+This repository includes work derived from the following open models.
+
+Perception Encoder (PE-Core T16 and S16), used by pe_tiny/ and pe_small/
+  Copyright (c) Meta Platforms, Inc. and affiliates.
+  Licensed under the Apache License, Version 2.0.
+  https://github.com/facebookresearch/perception_models
+  https://huggingface.co/facebook/PE-Core-T16-384
+  https://huggingface.co/facebook/PE-Core-S16-384
+
+  Changes made: trained for binary fake/real image classification (2-class
+  output) and exported to ONNX as pe_tiny/model.onnx and
+  pe_small/model.onnx.
+
+ResNet-50, used by resnet50-6ch/
+  Architecture from "Deep Residual Learning for Image Recognition"
+  (He et al., 2016), as implemented in torchvision.
+  Copyright (c) Soumith Chintala 2016.
+  Licensed under the BSD 3-Clause License.
+  https://github.com/pytorch/vision
+
+  Changes made: first convolution widened to a 6-channel forensic input,
+  trained for binary fake/real classification and exported to ONNX as
+  resnet50-6ch/model.onnx.

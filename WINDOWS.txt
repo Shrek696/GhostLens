@@ -1,0 +1,13 @@
+GhostLens Desktop for Windows 11 x64
+
+Extract the complete folder to a private, writable local folder. Keep the files together.
+Requires 64-bit Python 3.11 with pip, 5 GB free disk space, and enough free RAM for the selected model.
+Close other memory-intensive apps before running MARS. Allow several minutes per clip on CPU.
+
+1. Run Setup-GhostLens.bat with internet available. Setup creates a local .venv, installs the locked wheels from PyPI, verifies about 1.60 GB of model weights from Hugging Face and tests both models on generated examples. No account or API key.
+2. Run Start-GhostLens.bat. A browser opens when the private loopback service is ready. Keep the console open. Starting again reopens the existing service.
+3. Choose an image or video, then Analyze. Deep analysis samples up to eight temporal clips. Gaps remain unexamined. To save a PDF, use the local Save as PDF destination and turn off browser headers and footers.
+4. Use Exit or Ctrl+C in the console to stop the service. Clear discards the current view. Do not share the session or expose the service to a network.
+5. The installed models and UI run without internet. Repair a damaged installation by rerunning Setup while online. To remove the app, stop it and remove the extracted folder.
+
+This unsigned local build contains no model weights. Results can be wrong. No score proves authenticity or fabrication.

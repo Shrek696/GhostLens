@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>GhostLens</title>
+    <link rel="icon" href="./duck.svg" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' blob: https://huggingface.co https://*.hf.co https://*.huggingface.co; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob:; media-src blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <div class="topbar">
+        <div class="brand" dir="ltr">
+          <svg width="37" height="39" viewBox="0 0 40 42" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M3 19C3 9 9 3 19 3s16 7 16 16v16q0 4-4 2l-5-4-5 5q-2 2-4 0l-5-5-5 4q-4 2-4-2Z"
+            />
+            <g fill="#071729">
+              <ellipse cx="12" cy="19" rx="2.6" ry="3.9" />
+              <circle cx="25" cy="19" r="8.5" />
+              <path d="m31 25 6 6" stroke="#071729" stroke-width="7" stroke-linecap="round" />
+            </g>
+            <g fill="none" stroke="#ffda3a" stroke-linecap="round" stroke-width="3">
+              <path d="m30 24 7 7" />
+              <circle cx="25" cy="19" r="6.4" />
+            </g>
+            <path d="m23 19 2-2" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+          GhostLens
+        </div>
+        <span id="edition">Web</span>
+        <div class="utilities">
+          <div class="locale">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+              <path d="M3 12h18" />
+            </svg>
+            <button type="button" id="language" aria-haspopup="dialog" aria-controls="languages">
+              English
+            </button>
+          </div>
+          <button type="button" id="exit" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m5-13 5 5-5 5M9 12h11" />
+            </svg>
+            <span data-t="exit">Exit</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" aria-labelledby="headline">
+        <div class="intro">
+          <h1 id="headline" lang="en" dir="ltr">Can you trust <span>what you see?</span></h1>
+          <img class="duck" src="./duck.svg" width="570" height="356" alt="" draggable="false" />
+        </div>
+        <div id="drop">
+          <svg class="media-art" viewBox="0 0 100 72" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="rotate(-13 33 37)">
+                <rect x="10" y="13" width="46" height="42" rx="7" fill="#133652" />
+                <circle cx="24" cy="26" r="4" fill="#ffd939" stroke="none" />
+                <path d="m11 46 12-10 7 6 11-13 12 13" />
+              </g>
+              <g transform="rotate(10 65 34)">
+                <rect x="42" y="12" width="45" height="42" rx="7" fill="#102536" />
+                <path
+                  d="M51 13v40m27-40v40M43 23h7m-7 10h7m-7 10h7m29-20h7m-7 10h7m-7 10h7"
+                  opacity=".7"
+                />
+                <path d="M60 26v14l11-7Z" fill="currentColor" stroke="none" />
+              </g>
+              <circle cx="50" cy="51" r="18" stroke="#102536" stroke-width="4" fill="currentColor" />
+              <path d="M50 59V44m-6 6 6-6 6 6" stroke="#071729" stroke-width="3.2" />
+            </g>
+          </svg>
+          <h2><span data-t="drop">Drop an image or video</span></h2>
+          <div class="paste">
+            <span data-t="paste">or paste an image</span>
+            <span class="shortcut" dir="ltr"><kbd>Ctrl</kbd> + <kbd>V</kbd></span>
+          </div>
+          <button type="button" class="primary" id="choose" aria-describedby="formats privacy">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 18l2-6q.4-1 2-1h14q1.5 0 1 1.5L20 19q-.3 1-2 1H5q-2 0-2-2Z"
+              />
+            </svg>
+            <span data-t="choose">Choose file</span>
+          </button>
+          <input type="file" id="file" accept="image/*,video/*" hidden />
+          <div id="formats" dir="ltr"><span>JPEG PNG WebP</span> <span>MP4 WebM MOV</span></div>
+        </div>
+        <div class="privacy-line">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="11" rx="2.5" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5" />
+          </svg>
+          <span id="privacy"></span>
+        </div>
+        <div class="comparison" data-web>
+          <span id="compare" data-t="compare"
+            >Desktop adds offline analysis and temporal video checks.</span
+          >
+          <a id="desktop" hidden>Windows ZIP</a>
+        </div>
+      </section>
+
+      <section id="workspace" hidden>
+        <div class="preview">
+          <div id="viewport" role="group" tabindex="0" dir="ltr" aria-labelledby="facts">
+            <img id="still" alt="" draggable="false" hidden />
+            <video
+              id="player"
+              controls
+              playsinline
+              preload="metadata"
+              aria-labelledby="facts"
+              hidden
+            ></video>
+          </div>
+          <label class="zoom-line" dir="ltr">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6M7 10h6m-3-3v6" />
+            </svg>
+            <input id="zoom" type="range" min="1" max="4" step="0.25" value="1" aria-label="Zoom" />
+          </label>
+        </div>
+        <div class="settings">
+          <div id="facts" dir="auto"></div>
+          <details id="modelInfo">
+            <summary><span data-t="model">Model</span></summary>
+            <div id="modelText"></div>
+            <div id="modelTools" class="button-row">
+              <button type="button" id="import"><span data-t="import">Import model</span></button>
+              <button type="button" id="remove"><span data-t="remove">Remove model</span></button>
+              <input type="file" id="weights" hidden />
+            </div>
+          </details>
+          <label id="deepWrap" hidden>
+            <input id="deep" type="checkbox" />
+            <span data-t="deep">Deep analysis</span>
+          </label>
+          <div class="button-row">
+            <button type="button" class="primary" id="analyze">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M2 12h20"
+                />
+              </svg>
+              <span data-t="analyze">Analyze</span>
+            </button>
+            <button type="button" id="clear"><span data-t="clear">Clear</span></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="activity">
+        <div id="status" role="status" aria-atomic="true"></div>
+        <progress id="progress" aria-labelledby="status" hidden></progress>
+        <button type="button" id="cancel" hidden><span data-t="cancel">Cancel</span></button>
+      </div>
+
+      <section id="results" aria-labelledby="summary" hidden>
+        <div class="verdict">
+          <h2 id="summary" tabindex="-1"></h2>
+          <strong id="score"></strong>
+        </div>
+        <p id="meaning"></p>
+        <div id="method"></div>
+        <div id="scope"></div>
+        <div id="caution"></div>
+        <div id="credential"></div>
+        <div id="actions"></div>
+        <div id="timeline" dir="ltr"></div>
+        <details>
+          <summary><span data-t="details">Technical details</span></summary>
+          <pre id="metadata" dir="auto"></pre>
+        </details>
+        <div class="button-row">
+          <button type="button" id="pdf">PDF</button>
+          <button type="button" id="json">JSON</button>
+        </div>
+      </section>
+    </main>
+
+    <footer><a id="notices" href="./notices/NOTICE.txt" dir="ltr">GhostLens · © Shrek696</a></footer>
+    <dialog id="languages">
+      <div class="search-bar">
+        <input
+          id="search"
+          type="search"
+          aria-label="Search languages"
+          autocomplete="off"
+          dir="auto"
+          autofocus
+        />
+        <button type="button" id="close" aria-label="Close">×</button>
+      </div>
+      <div id="options"></div>
+    </dialog>
+    <article id="print"></article>
+  </body>
+</html>

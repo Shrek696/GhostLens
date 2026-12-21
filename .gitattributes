@@ -1,0 +1,7 @@
+* text=auto eol=lf
+desktop/requirements.txt text eol=crlf
+*.pem -text
+*.bat text eol=crlf
+*.png binary
+*.svg text eol=lf
+web/public/notices/* -text

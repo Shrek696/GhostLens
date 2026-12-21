@@ -1,0 +1,7 @@
+# Local security boundary
+
+Web processes bytes in browser memory. A cold model request goes to a fixed revision on Hugging Face and its delivery network, disclosing IP, browser headers and model choice. No credentials or referrer are required. The static host sees asset requests. Only a language code and checksum-verified weights persist in application storage. Clear removes the active view. Browser downloads, print spoolers, OS swap, extensions and browser caches are outside this control.
+
+Desktop uses a random IPv4 loopback port, strict Host and Origin checks, no proxy headers or permissive CORS, per-launch token and per-job identifier. A local application with access to the user's account can still obtain a session. Use a private folder and a trusted browser without extensions. Stop the console when finished. One child process handles the file using a generated name, no URL or arbitrary path. Old job folders are purged at startup. Abrupt power loss can interrupt cleanup. Clear is not secure disk erasure.
+
+Use updated media decoders. Native codecs and C2PA parsers do process untrusted inputs. Resource bounds reduce risk but do not constitute a formal sandbox. No remote manifest or live OCSP requests are enabled. Refresh the trust snapshot during release review. Verify downloaded models again before use. Send no sensitive media in bug reports. Report reproduction steps privately to the maintainer.

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 356" fill="none"
+     stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="name">
+  <title id="name">GhostLens temporary mark — a yellow duck in sunglasses under a magnifying glass</title>
+  <defs>
+    <linearGradient id="gold" x1="185" y1="79" x2="263" y2="309" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff68a"/>
+      <stop offset=".23" stop-color="#ffe834"/>
+      <stop offset=".74" stop-color="#ffd51e"/>
+      <stop offset="1" stop-color="#ffac13"/>
+    </linearGradient>
+    <linearGradient id="wing" x2=".28" y2="1">
+      <stop stop-color="#fff15a"/>
+      <stop offset="1" stop-color="#ffca12"/>
+    </linearGradient>
+    <linearGradient id="bill" x2=".16" y2="1">
+      <stop stop-color="#ffab23"/>
+      <stop offset="1" stop-color="#ff6813"/>
+    </linearGradient>
+    <linearGradient id="shades" x2=".25" y2=".88">
+      <stop stop-color="#164666"/>
+      <stop offset=".56" stop-color="#071831"/>
+      <stop offset="1" stop-color="#030c20"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".15" y1=".1" x2=".87" y2=".88">
+      <stop stop-color="#dffffe"/>
+      <stop offset=".18" stop-color="#63fff4"/>
+      <stop offset=".42" stop-color="#1acabd"/>
+      <stop offset=".69" stop-color="#076678"/>
+      <stop offset=".88" stop-color="#48eee0"/>
+      <stop offset="1" stop-color="#129dad"/>
+    </linearGradient>
+    <linearGradient id="grip">
+      <stop stop-color="#09172f"/>
+      <stop offset=".28" stop-color="#154361"/>
+      <stop offset=".66" stop-color="#225773"/>
+      <stop offset=".8" stop-color="#316580"/>
+      <stop offset="1" stop-color="#102842"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".45" cy=".4" r=".6">
+      <stop stop-color="#86fffc" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#30ecfa" stop-opacity=".1"/>
+      <stop offset=".94" stop-color="#25f2ff" stop-opacity=".41"/>
+      <stop offset="1" stop-color="#cafdfc" stop-opacity=".77"/>
+    </radialGradient>
+    <radialGradient id="water">
+      <stop stop-color="#18e5d5" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#0bdad4" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="lens"><circle cx="360" cy="117" r="77"/></clipPath>
+    <path id="star" d="M0-16C2-4 3-2 14 0 3 2 2 4 0 16-2 4-3 2-14 0-3-2-2-4 0-16Z"/>
+    <g id="duck">
+      <path d="M76 177Q164 214 223 154C192 69 290 9 349 64Q386 97 366 158C431 260 296 338 181 291Q105 261 76 177Z"
+            fill="url(#gold)" stroke="#040f24" stroke-width="10"/>
+      <path d="M87 188Q154 222 221 165C201 201 138 227 95 205Z" fill="#ffffa6"/>
+      <path d="M102 222C177 307 352 308 380 205C371 306 182 344 102 222Z" fill="#ff9d16"/>
+      <path d="M231 106Q252 49 308 54" stroke="#fffbb4" stroke-width="7"/>
+      <path d="M137 226Q191 246 253 213C280 199 288 228 253 252Q193 288 137 226Z" fill="#f69711"/>
+      <path d="M137 220Q192 238 249 208C282 191 284 219 254 240Q190 277 137 220Z" fill="url(#wing)"/>
+      <path d="M146 231Q199 271 254 237" stroke="#f6820d" stroke-width="10"/>
+      <path d="M220 224Q238 219 255 209" stroke="#fff69a" stroke-width="5"/>
+      <path d="M366 113Q393 121 416 134Q394 151 359 160Z" fill="url(#bill)" stroke="#061328" stroke-width="8"/>
+      <path d="M372 123 398 133 372 129Z" fill="#ffd158"/>
+      <path d="M209 117C220 174 282 162 290 115Q325 166 364 107L357 91Z" fill="#f29805" opacity=".54"/>
+      <g transform="rotate(-8 285 108)">
+        <path d="M199 92Q240 86 284 91Q323 86 372 91L370 101 364 106C353 157 303 155 293 109Q286 103 279 110C270 163 217 155 208 106L199 101Z"
+              fill="url(#shades)" stroke="#040e23" stroke-width="8"/>
+        <path d="M207 96Q243 92 275 96M298 96Q333 92 364 96" stroke="#40738a" stroke-width="2.5"/>
+        <path d="M232 133 257 104M314 131 339 103" stroke="#1af8f5" stroke-width="8"/>
+        <path d="M248 130 265 111M330 128 348 108" stroke="#6bfff9" stroke-width="3"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Calibrations and ripples behind the figure. -->
+  <ellipse cx="240" cy="298" rx="228" ry="55" fill="url(#water)"/>
+  <g stroke="#3bccc7">
+    <ellipse cx="238" cy="300" rx="203" ry="26" opacity=".4" stroke-dasharray="82 14 190 6 86 51"/>
+    <ellipse cx="241" cy="300" rx="159" ry="16" stroke-width="2.6" opacity=".72"/>
+    <path d="M25 264H107M54 276H82M376 253H401M369 272H459M468 272H492M164 338H247M256 338H277"
+          stroke-width="2" opacity=".38"/>
+    <circle cx="286" cy="177" r="165" stroke-dasharray="2 8" opacity=".38"/>
+    <path d="M117 129V104Q117 91 130 91H155M417 199V224Q417 237 404 237H384"
+          opacity=".74" stroke-width="3"/>
+  </g>
+  <g fill="#5cf6e1">
+    <use href="#star" transform="translate(158 118) scale(1.05)"/>
+    <use href="#star" transform="translate(486 142) scale(.71)"/>
+    <circle cx="181" cy="73" r="3"/>
+    <circle cx="510" cy="187" r="3"/>
+    <circle cx="90" cy="145" r="2.5"/>
+  </g>
+  <use href="#star" fill="#ffdc54" transform="translate(481 63) scale(1.05)"/>
+  <use href="#star" fill="#ffdc54" transform="translate(61 230) scale(.63)"/>
+  <use href="#duck"/>
+
+  <!-- The handle is drawn in the local coordinate system of the lens. -->
+  <g transform="translate(360 117) rotate(-42)" stroke="#031328">
+    <rect x="-13" y="85" width="26" height="48" rx="5" fill="url(#rim)" stroke-width="7"/>
+    <rect x="-21" y="117" width="42" height="111" rx="20" fill="url(#grip)" stroke-width="8"/>
+    <path d="M12 147V201" stroke="#5d96a7" stroke-width="3"/>
+    <path d="M-15 177H-8M-15 187H-8M-15 197H-8" stroke-width="4"/>
+    <rect x="-23" y="113" width="46" height="22" rx="7" fill="url(#rim)" stroke-width="6"/>
+    <path d="M11 119V128" stroke="#d3fff6" stroke-width="5"/>
+    <path d="M-14 211Q0 227 14 211" stroke="#15c6be" stroke-width="4"/>
+  </g>
+  <circle cx="360" cy="120" r="93" fill="#06162d" stroke="#051126" stroke-width="7"/>
+  <circle cx="360" cy="117" r="86" stroke="url(#rim)" stroke-width="12"/>
+  <circle cx="360" cy="117" r="77" fill="#14506a"/>
+  <g clip-path="url(#lens)">
+    <use href="#duck" transform="translate(360 117) scale(1.16) translate(-360 -117)"/>
+    <circle cx="360" cy="117" r="77" fill="url(#glass)"/>
+    <path d="M265 151 365 24H392L282 163ZM303 184 422 29H431L312 184Z" fill="white" opacity=".17"/>
+    <path d="M297 91A68 68 0 0 1 338 53M350 50 355 49" stroke="white" stroke-width="6" opacity=".93"/>
+    <path d="M425 138A69 69 0 0 1 376 183" stroke="#cfffff" stroke-width="3.5"/>
+  </g>
+  <path d="M273 112A87 87 0 0 1 327 37M405 43A88 88 0 0 1 443 91" stroke="#efffff" stroke-width="3"/>
+  <use href="#star" fill="white" transform="translate(427 61) scale(.91)"/>
+</svg>

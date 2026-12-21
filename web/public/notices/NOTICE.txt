@@ -1,0 +1,10 @@
+# GhostLens third-party notices
+
+Only original GhostLens code is MIT. The temporary duck is a local SVG interpretation of the supplied design reference. Confirm artwork rights before distribution. No external fonts.
+
+* Deckard618/imdet, pe_tiny, derived from Meta Perception Encoder T16, Apache 2.0. See NOTICE and LICENSE-pe_tiny.txt in web/public/notices. Bolya et al., Perception Encoder, 2025. https://huggingface.co/Deckard618/imdet
+* GPTTrace AI-video detector v8 by nakas, unmodified, https://huggingface.co/nakas/gpttrace-video-v8 under https://creativecommons.org/licenses/by-sa/4.0/ with the complete web/public/notices/ATTRIBUTION.md. Adapted weights require ShareAlike, credit and a change notice. The browser retrieves the published graph directly. The publisher describes withdrawn dataset subsets and remaining uncertainty in upstream terms. Review before redistribution.
+* Vector Institute MARS and the bundled PE-Core-L encoder, Apache 2.0 per model card. https://huggingface.co/vector-institute/mars . No conversion of weights. The license text is included with the PE notices.
+* C2PA trust material, C2PA, CC BY 4.0. Source, pinned revision and dates in trust/README.md. Content Authenticity C2PA Web and c2pa-python retain their upstream terms. See the included notices and installed wheel metadata.
+* Microsoft ONNX Runtime and ONNX Runtime Web, MIT. exifr, MIT. @ffmpeg/core 0.12.10, GPL-2.0-or-later, distributed as standalone unmodified browser worker resources. https://github.com/ffmpegwasm/ffmpeg.wasm . Obtain and make corresponding build sources, configuration, libraries and notices available alongside any public distribution of the web codec. No public release has been made. The desktop ZIP excludes this codec. PyAV wheels include their own FFmpeg components. Check wheel licenses in the isolated environment. No private model, API token or user media is included.
+* Python dependencies are installed separately using desktop/requirements.txt. Their license metadata stays in .venv. The development lock is web/package-lock.json.
